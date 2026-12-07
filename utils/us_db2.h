@@ -235,6 +235,12 @@ public:
     */
     bool isConnected() override;
 
+    //! \brief The server and database a connect call reached.
+    QString                      instance() const override
+    {
+       return reached;
+    }
+
     /*! \brief Returns the number of rows returned in the current result
         set.
     */
@@ -375,6 +381,8 @@ public:
 
  private:
     bool       connected;
+    //! What instance() returns.
+    QString    reached;
     bool       inTransaction        = false;
     //! A deadlock in the open transaction, after which the server rolled it back.
     bool       rolledBackByDeadlock = false;
